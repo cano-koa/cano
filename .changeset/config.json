@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
+  "changelog": "@changesets/changelog-github",
+  "commit": false,
+  "fixed": [],
+  "linked": [
+    ["cano-koa", "cano-cube", "cano-cube-controllers", "cano-cube-services", "cano-cube-policies", "cano-cube-routers", "cano-cube-mongoose", "cano-cube-passport", "cano-cube-error", "mongoose-model-class"]
+  ],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": []
+}

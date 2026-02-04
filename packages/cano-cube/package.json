@@ -1,0 +1,55 @@
+{
+  "name": "cano-cube",
+  "version": "2.0.0",
+  "description": "Cube is an abstract class for adding any extra functionality to Cano microframework",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "koa": "^2.0.0 || ^3.0.0"
+  },
+  "devDependencies": {
+    "@types/koa": "^2.15.0",
+    "koa": "^3.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "author": "Ernesto Rojas <ernesto20145@gmail.com>",
+  "contributors": [
+    "Antonio Mejias"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cano-koa/cano-koa.git",
+    "directory": "packages/cano-cube"
+  },
+  "keywords": [
+    "koa",
+    "cano",
+    "cube",
+    "framework",
+    "plugin",
+    "module"
+  ]
+}
