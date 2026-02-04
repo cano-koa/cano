@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA Test Report - Cano Framework v2.0</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { color: #333; border-bottom: 3px solid #4CAF50; padding-bottom: 10px; }
+    .summary { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px; }
+    .summary-item { text-align: center; padding: 15px; border-radius: 8px; }
+    .summary-item.passed { background: #e8f5e9; color: #2e7d32; }
+    .summary-item.failed { background: #ffebee; color: #c62828; }
+    .summary-item .number { font-size: 2em; font-weight: bold; }
+    .test-card { background: #fff; margin-bottom: 15px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .test-header { padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .test-header.passed { background: #4CAF50; color: white; }
+    .test-header.failed { background: #f44336; color: white; }
+    .test-header h3 { margin: 0; font-size: 1.1em; }
+    .test-status { font-weight: bold; padding: 5px 15px; border-radius: 20px; background: rgba(255,255,255,0.2); }
+    .test-body { padding: 20px; display: none; }
+    .test-card.open .test-body { display: block; }
+    .section { margin-bottom: 20px; }
+    .section-title { font-weight: bold; color: #666; margin-bottom: 10px; text-transform: uppercase; font-size: 0.85em; letter-spacing: 1px; }
+    .code-block { background: #263238; color: #aed581; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Monaco', 'Menlo', monospace; font-size: 13px; line-height: 1.5; }
+    .code-block .method { color: #4fc3f7; }
+    .code-block .url { color: #fff176; }
+    .code-block .header { color: #ce93d8; }
+    .code-block .key { color: #80deea; }
+    .code-block .string { color: #c5e1a5; }
+    .code-block .number { color: #ffcc80; }
+    .http-status { display: inline-block; padding: 3px 8px; border-radius: 4px; font-weight: bold; margin-left: 10px; }
+    .http-status.success { background: #4CAF50; color: white; }
+    .http-status.error { background: #f44336; color: white; }
+    .timestamp { color: #999; font-size: 0.9em; }
+    .toggle-all { background: #2196F3; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
+    .toggle-all:hover { background: #1976D2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 QA Test Report - Cano Framework v2.0</h1>
+    <p class="timestamp">Generated: 2026-02-04 10:47:16</p>
+    
+    <div class="summary">
+      <h2>Summary</h2>
+      <div class="summary-grid">
+        <div class="summary-item passed">
+          <div class="number" id="passed-count">0</div>
+          <div>Passed</div>
+        </div>
+        <div class="summary-item failed">
+          <div class="number" id="failed-count">0</div>
+          <div>Failed</div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="toggle-all" onclick="toggleAll()">Expand/Collapse All</button>
+    
+    <div id="tests">
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 1: Login con admin</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">POST</span> <span class="url">http://localhost:3000/v1/sign-in</span>
+Content-Type: application/json
+
+{"email":"admin@test.com","password":"admin123"}
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 200</span></div>
+            <div class="code-block">{"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7Il9pZCI6IjY5ODM0YzdlNWRkMzA1ZDllMmVkMDFhOCIsImZ1bGxOYW1lIjoiQWRtaW4gVXNlciIsImVtYWlsIjoiYWRtaW5AdGVzdC5jb20iLCJyb2xlcyI6WyJhZG1pbiJdLCJzdGF0dXMiOnRydWV9LCJpYXQiOjE3NzAyMTI4MzYsImV4cCI6MTc3MDQ3MjAzNn0.Du0uQlPHzlze24oqr9x3j35IYrLpNs6up0jgfU2zvKA","refreshToken":"TWlx2blc7yVXU5Suseg7l9pghsOi7iYje9JjTuCCxuI7ZP1ymmQtt9WXHMjGSkhwPt4LcHu4e8icvZPTpFTnaS2SJheI6hs3bTxo7ij6ZwAG1HrkOnhgDegrstPQolMTAvqwNzoQ6kH2SSoB8VdqbU8K0SW0wi8trjByWC4m8MNHWYhHLgMRgj6jsx7ZanHFuCpGQiBMqgXjBwLmvDCvht3nbqjp5p5JonofXfA6V8zIL8JGd32rhuNtOW5eRUYP"}</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 2: Crear usuario nuevo</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">POST</span> <span class="url">http://localhost:3000/v1/users</span>
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7I...
+
+{"fullName":"Test QA User","email":"testqa@example.com","password":"test123","roles":["user"]}
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 201</span></div>
+            <div class="code-block">{"_id":"69834de5327001571a367fc6","fullName":"Test QA User","email":"testqa@example.com","roles":["user"],"status":true}</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 3: Listar usuarios</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">GET</span> <span class="url">http://localhost:3000/v1/users</span>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7I...
+
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 200</span></div>
+            <div class="code-block">[{"_id":"69834de5327001571a367fc6","fullName":"Test QA User","email":"testqa@example.com","roles":["user"],"status":true},{"_id":"69834c7e5dd305d9e2ed01a8","fullName":"Admin User","email":"admin@test.com","roles":["admin"],"status":true}]</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 4: Obtener usuario por ID</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">GET</span> <span class="url">http://localhost:3000/v1/users/69834de5327001571a367fc6</span>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7I...
+
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 200</span></div>
+            <div class="code-block">{"_id":"69834de5327001571a367fc6","fullName":"Test QA User","email":"testqa@example.com","roles":["user"],"status":true}</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 5: Login con usuario nuevo</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">POST</span> <span class="url">http://localhost:3000/v1/sign-in</span>
+Content-Type: application/json
+
+{"email":"testqa@example.com","password":"test123"}
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 200</span></div>
+            <div class="code-block">{"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7Il9pZCI6IjY5ODM0ZGU1MzI3MDAxNTcxYTM2N2ZjNiIsImZ1bGxOYW1lIjoiVGVzdCBRQSBVc2VyIiwiZW1haWwiOiJ0ZXN0cWFAZXhhbXBsZS5jb20iLCJyb2xlcyI6WyJ1c2VyIl0sInN0YXR1cyI6dHJ1ZX0sImlhdCI6MTc3MDIxMjgzOCwiZXhwIjoxNzcwNDcyMDM4fQ.0aNmnjedTwcdkfnalGN9wDAupA82Z6y0qcu7nIfi3S0","refreshToken":"H1MPUqTPusX2YfxjOpNOkzDYVJKplj0LFudWkOmLVCTksItKV9VNnS5EKzRQJQM9enkUMq6i9t63wmKHaukNlyZbusE2WrieAbdHZt9rQ4BLz2s1Ke3KDC2qVDs369DR1Gzo3wdEDKeQ8DE4O9eR0XVpOC9rVRdrSKmEOfJUqIRJ8K87sAezajtfpcOn7snve686nFsdIuCckr4mqWbeXLKmcEXxG0Y40YtaLrGsZAVghvspH5ZzIGeegF7GtfRm"}</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 6: Obtener perfil propio (GET /me)</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">GET</span> <span class="url">http://localhost:3000/v1/users/me</span>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7I...
+
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 200</span></div>
+            <div class="code-block">{"_id":"69834de5327001571a367fc6","fullName":"Test QA User","email":"testqa@example.com","roles":["user"],"status":true}</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 7: Actualizar usuario</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">PUT</span> <span class="url">http://localhost:3000/v1/users/69834de5327001571a367fc6</span>
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7I...
+
+{"fullName":"Test QA User Updated"}
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 204</span></div>
+            <div class="code-block">(empty - 204 No Content)</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 8: Verificar actualización</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">GET</span> <span class="url">http://localhost:3000/v1/users/69834de5327001571a367fc6</span>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7I...
+
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 200</span></div>
+            <div class="code-block">{"_id":"69834de5327001571a367fc6","fullName":"Test QA User Updated","email":"testqa@example.com","roles":["user"],"status":true}</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 9: Logout</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">POST</span> <span class="url">http://localhost:3000/v1/sign-out</span>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7I...
+
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 204</span></div>
+            <div class="code-block">(empty - 204 No Content)</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card" onclick="this.classList.toggle('open')">
+        <div class="test-header passed">
+          <h3>Test 10: Eliminar usuario</h3>
+          <span class="test-status">✅ PASSED</span>
+        </div>
+        <div class="test-body">
+          <div class="section">
+            <div class="section-title">Request</div>
+            <div class="code-block">
+<span class="method">DELETE</span> <span class="url">http://localhost:3000/v1/users/69834de5327001571a367fc6</span>
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7I...
+
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Response <span class="http-status success">HTTP 204</span></div>
+            <div class="code-block">(empty - 204 No Content)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    document.getElementById('passed-count').textContent = 10;
+    document.getElementById('failed-count').textContent = 0;
+    
+    function toggleAll() {
+      const cards = document.querySelectorAll('.test-card');
+      const allOpen = Array.from(cards).every(c => c.classList.contains('open'));
+      cards.forEach(c => {
+        if (allOpen) {
+          c.classList.remove('open');
+        } else {
+          c.classList.add('open');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

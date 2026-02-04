@@ -131,6 +131,9 @@ export class Cano extends Koa<DefaultState, DefaultContext> {
   /** Passport instance (set by passport cube) */
   public passport?: unknown;
 
+  /** Whether config has been loaded */
+  private configLoaded: boolean = false;
+
   /**
    * Create a new Cano instance
    * @param rootPath - Root path of the application
@@ -139,29 +142,37 @@ export class Cano extends Koa<DefaultState, DefaultContext> {
     super();
 
     const paths = buildPaths(rootPath);
-    const config = buildConfig(paths.config);
 
     this.app = {
       paths,
-      config,
+      config: { ...DEFAULT_CONFIG },
     };
 
-    this.log = config.log;
+    this.log = DEFAULT_CONFIG.log;
   }
 
   /**
    * Start the Cano application.
    *
    * This method:
-   * 1. Sets up shutdown signal handlers
-   * 2. Instantiates all configured cubes
-   * 3. Loads middlewares
-   * 4. Executes cube lifecycle (validate → prepare → up)
-   * 5. Starts listening on the configured port
+   * 1. Loads configuration asynchronously
+   * 2. Sets up shutdown signal handlers
+   * 3. Instantiates all configured cubes
+   * 4. Loads middlewares
+   * 5. Executes cube lifecycle (validate → prepare → up)
+   * 6. Starts listening on the configured port
    *
    * @returns Promise resolving to the HTTP server
    */
   async up(): Promise<Server> {
+    // Load configuration asynchronously if not already loaded
+    if (!this.configLoaded) {
+      const config = await buildConfigAsync(this.app.paths.config);
+      this.app.config = config;
+      this.log = config.log;
+      this.configLoaded = true;
+    }
+
     listenForShutdownEvents();
 
     const cubes = instantiateCubes(this, this.app.config.cubes);
@@ -192,16 +203,16 @@ function buildPaths(root: string): AppPaths {
 }
 
 /**
- * Build configuration from config directory
+ * Build configuration from config directory (async version using dynamic import)
  */
-function buildConfig(configPath: string): AppConfig {
+async function buildConfigAsync(configPath: string): Promise<AppConfig> {
   const config: AppConfig = { ...DEFAULT_CONFIG };
 
   if (!existsSync(configPath)) {
     return config;
   }
 
-  // Load all config files synchronously at startup
+  // Load all config files using dynamic import
   const files = readdirSync(configPath);
 
   for (const file of files) {
@@ -213,9 +224,8 @@ function buildConfig(configPath: string): AppConfig {
     const filePath = join(configPath, file);
 
     try {
-      // Use require for synchronous loading during construction
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const configModule = require(filePath);
+      // Use dynamic import for ESM compatibility
+      const configModule = await import(filePath);
       const value = configModule.default ?? configModule;
 
       Object.defineProperty(config, configName, {
@@ -263,11 +273,13 @@ function instantiateCubes(cano: Cano, cubes: CubeConstructor[] = []): CubeInstan
 }
 
 /**
- * Execute the lifecycle of all cubes
+ * Execute the lifecycle of all cubes sequentially
+ * (sequential execution ensures proper dependency order)
  */
 async function initCubesLifeCycle(cubes: CubeInstance[]): Promise<void> {
-  const promises = cubes.map((cube) => runCubeLifeCycle(cube));
-  await Promise.all(promises);
+  for (const cube of cubes) {
+    await runCubeLifeCycle(cube);
+  }
 }
 
 /**
