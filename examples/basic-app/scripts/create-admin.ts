@@ -1,7 +1,12 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 
-const uri = process.env.MONGODB_URI || 'mongodb+srv://backend_db_user:KQv4rGGG3NROg5Bz@cluster0.reztnvy.mongodb.net/cano?appName=Cluster0';
+const uri = process.env.MONGODB_URI;
+
+if (!uri) {
+  console.error('MONGODB_URI environment variable is required');
+  process.exit(1);
+}
 
 async function createAdmin() {
   await mongoose.connect(uri);

@@ -33,3 +33,6 @@ coverage/
 *.tgz
 .changeset/*.md
 !.changeset/README.md
+
+# Session context (for AI assistants)
+SESSION-CONTEXT.md
