@@ -1,6 +1,6 @@
 {
   "name": "cano-koa",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Koa-based microframework with modular cube architecture",
   "type": "module",
   "exports": {

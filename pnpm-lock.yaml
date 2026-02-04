@@ -60,29 +60,29 @@ importers:
         specifier: ^2.4.3
         version: 2.4.3
       cano-cube-controllers:
-        specifier: workspace:*
-        version: link:../../packages/cano-cube-controllers
+        specifier: ^2.0.0
+        version: 2.0.0(koa@3.1.1)
       cano-cube-error:
-        specifier: workspace:*
-        version: link:../../packages/cano-cube-error
+        specifier: ^3.0.0
+        version: 3.0.0(koa@3.1.1)
       cano-cube-mongoose:
-        specifier: workspace:*
-        version: link:../../packages/cano-cube-mongoose
+        specifier: ^3.0.0
+        version: 3.0.0(koa@3.1.1)(mongoose@8.22.0)
       cano-cube-passport:
-        specifier: workspace:*
-        version: link:../../packages/cano-cube-passport
+        specifier: ^2.0.0
+        version: 2.0.0(koa@3.1.1)
       cano-cube-policies:
-        specifier: workspace:*
-        version: link:../../packages/cano-cube-policies
+        specifier: ^2.0.0
+        version: 2.0.0(koa@3.1.1)
       cano-cube-routers:
-        specifier: workspace:*
-        version: link:../../packages/cano-cube-routers
+        specifier: ^2.0.0
+        version: 2.0.0(koa@3.1.1)
       cano-cube-services:
-        specifier: workspace:*
-        version: link:../../packages/cano-cube-services
+        specifier: ^2.0.0
+        version: 2.0.0(koa@3.1.1)
       cano-koa:
-        specifier: workspace:*
-        version: link:../../packages/cano-koa
+        specifier: ^2.0.1
+        version: 2.0.1
       dotenv:
         specifier: ^16.4.0
         version: 16.6.1
@@ -99,8 +99,8 @@ importers:
         specifier: ^3.2.1
         version: 3.2.1
       mongoose-model-class:
-        specifier: workspace:*
-        version: link:../../packages/mongoose-model-class
+        specifier: ^3.0.0
+        version: 3.0.0(mongoose@8.22.0)
       nodemailer:
         specifier: ^6.9.8
         version: 6.10.1
@@ -1283,6 +1283,48 @@ packages:
     resolution: {integrity: sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ==}
     engines: {node: '>=6'}
 
+  cano-cube-controllers@2.0.0:
+    resolution: {integrity: sha512-S3lEiMlinsSq0fRxqTr/apD1fiN0DozNIhjv2zwSy7foa35UlCKHrtl3eSsCISpq/srQOX8SIHRIPKchAjbkyQ==}
+    engines: {node: '>=18.0.0'}
+
+  cano-cube-error@3.0.0:
+    resolution: {integrity: sha512-I4h6sD9FQNYdpSqS0RxEJjK0ofxx7qImW2FmBZ/3W+c2snjrwYrPYVZxNJokNqPdnDgO85K9HQV1dagsQxbLug==}
+    engines: {node: '>=18.0.0'}
+
+  cano-cube-mongoose@3.0.0:
+    resolution: {integrity: sha512-O4YGZkNka1DniTzzTYM2/X+74vZqHsqO89vokfVHO7msCWJKXcIUTVu4kCgGq67yIjyN9TqoW8f/6V6Cv0/pFA==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      mongoose: ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0
+
+  cano-cube-passport@2.0.0:
+    resolution: {integrity: sha512-9dKHpLOv+1L63wuJy569e3+alY/9YBbZO9pSOila4V1sDwh2XubAo08GOF2rpW/PrMbX/TwW+HLejPPrYQFKfw==}
+    engines: {node: '>=18.0.0'}
+
+  cano-cube-policies@2.0.0:
+    resolution: {integrity: sha512-4cXw04o8kxNE1QP+Wj8CgVEzlmckZcNXAKxRzYMFk317UbAeVwPWY0Mffia8JY6fZvOaRFP7RriTSX83/U2szQ==}
+    engines: {node: '>=18.0.0'}
+
+  cano-cube-routers@2.0.0:
+    resolution: {integrity: sha512-HdVVeC7/og7plNsIOOff+2+UJC4AkI0YSaZvgztni9DZLH53E5aTUhAp4briqJonWkA7L771u8xhOEpDrK+A4Q==}
+    engines: {node: '>=18.0.0'}
+
+  cano-cube-services@2.0.0:
+    resolution: {integrity: sha512-RoF6GdCXZVJiYdRAPqPkLD1DdKFQZmIhao73R7FMj6eQWOXFet2KL3Xx1RbdxQ3dYftdRGP72UPy9xDGtNTcYA==}
+    engines: {node: '>=18.0.0'}
+
+  cano-cube@2.0.0:
+    resolution: {integrity: sha512-WZUHU3waR6C0HNpQ56pHuaZb+JebYJQmmJxrMRoxt2p4lUkbALFWLR7AC+mC8fvpLrc6fFtfbSapDIGphpOwGg==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      koa: ^2.0.0 || ^3.0.0
+
+  cano-koa@2.0.1:
+    resolution: {integrity: sha512-CwV5btMgxYADKmfYnSchkZCk0nXwkx1we086DwJT0nKEP02JxrtkzSWxNfwbHOhGnGuaL+NZlJZVTfntRU/orA==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      cano-cube: workspace:*
+
   chai@4.5.0:
     resolution: {integrity: sha512-RITGBfijLkBddZvnn8jdqoTypxvqbOLYQkGGxXzeFjVHvudaPw0HNFD9x928/eUwYWd2dPCugVqspGALTZZQKw==}
     engines: {node: '>=4'}
@@ -2043,6 +2085,12 @@ packages:
         optional: true
       socks:
         optional: true
+
+  mongoose-model-class@3.0.0:
+    resolution: {integrity: sha512-jimBrNGFurycOzFp17uciEklUqPkGzM9rshwueDKuIVIuTroCDP3E8DqnApHv5uAEt+PHpGcV1FbzJYp/JPcnQ==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      mongoose: ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0
 
   mongoose@8.22.0:
     resolution: {integrity: sha512-LKTPPqD3CVcSZJRzPcwKiSVYTmAvBZeVT0V34vUiqPEo9sBmOEg1y4TpDbUb90Zf2lO4N05ailQnKxiapCN08g==}
@@ -3656,6 +3704,61 @@ snapshots:
 
   callsites@3.1.0: {}
 
+  cano-cube-controllers@2.0.0(koa@3.1.1):
+    dependencies:
+      cano-cube: 2.0.0(koa@3.1.1)
+    transitivePeerDependencies:
+      - koa
+
+  cano-cube-error@3.0.0(koa@3.1.1):
+    dependencies:
+      cano-cube: 2.0.0(koa@3.1.1)
+    transitivePeerDependencies:
+      - koa
+
+  cano-cube-mongoose@3.0.0(koa@3.1.1)(mongoose@8.22.0):
+    dependencies:
+      cano-cube: 2.0.0(koa@3.1.1)
+      mongoose: 8.22.0
+      mongoose-model-class: 3.0.0(mongoose@8.22.0)
+    transitivePeerDependencies:
+      - koa
+
+  cano-cube-passport@2.0.0(koa@3.1.1):
+    dependencies:
+      cano-cube: 2.0.0(koa@3.1.1)
+      koa-passport: 6.0.0
+    transitivePeerDependencies:
+      - koa
+
+  cano-cube-policies@2.0.0(koa@3.1.1):
+    dependencies:
+      cano-cube: 2.0.0(koa@3.1.1)
+    transitivePeerDependencies:
+      - koa
+
+  cano-cube-routers@2.0.0(koa@3.1.1):
+    dependencies:
+      '@koa/router': 14.0.0
+      cano-cube: 2.0.0(koa@3.1.1)
+    transitivePeerDependencies:
+      - koa
+      - supports-color
+
+  cano-cube-services@2.0.0(koa@3.1.1):
+    dependencies:
+      cano-cube: 2.0.0(koa@3.1.1)
+    transitivePeerDependencies:
+      - koa
+
+  cano-cube@2.0.0(koa@3.1.1):
+    dependencies:
+      koa: 3.1.1
+
+  cano-koa@2.0.1:
+    dependencies:
+      koa: 3.1.1
+
   chai@4.5.0:
     dependencies:
       assertion-error: 1.1.0
@@ -4457,6 +4560,10 @@ snapshots:
       '@mongodb-js/saslprep': 1.4.5
       bson: 6.10.4
       mongodb-connection-string-url: 3.0.2
+
+  mongoose-model-class@3.0.0(mongoose@8.22.0):
+    dependencies:
+      mongoose: 8.22.0
 
   mongoose@8.22.0:
     dependencies:
